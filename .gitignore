@@ -13,3 +13,4 @@ __pycache__/
 # Local SQLite database & large raw CSV downloads (we will commit only a tiny sample CSV for tests)
 data/*.db
 data/raw_*.csv
+data/*.xlsx

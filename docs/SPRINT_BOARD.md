@@ -4,7 +4,7 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-0: Project Foundation, `.venv`, & GitHub Baseline (Status: In Progress)
+## TICKET-0: Project Foundation, `.venv`, & GitHub Baseline (Status:Done)
 **As a** consultant starting a greenfield project,  
 **I want** a clean folder structure, `.gitignore`, `requirements.txt`, active `.venv`, and GitHub repo,  
 **So that** the codebase is organized, secrets/junk files never leak to GitHub, and every teammate gets the exact same setup.
@@ -13,7 +13,7 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 - [x] Folders created (`data/`, `docs/`, `src/`, `static/`, `tests/`) and `GEMINI.md` updated.
 - [x] `docs/SPRINT_BOARD.md`, `.gitignore`, and `requirements.txt` created.
 - [x] Sprint 1–2 packages installed into `.venv` via `pip install -r requirements.txt`.
-- [ ] Local Git repo initialized (`git init`), committed cleanly, and pushed to a new GitHub repo (`nsw-fuel-tracker`).
+- [x] Local Git repo initialized (`git init`), committed cleanly, and pushed to a new GitHub repo (`nsw-fuel-tracker`).
 
 ---
 
