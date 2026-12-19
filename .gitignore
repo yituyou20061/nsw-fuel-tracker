@@ -1,0 +1,15 @@
+# Virtual environment (each machine builds its own from requirements.txt)
+.venv/
+
+# Secrets & API keys (NEVER push to GitHub!)
+.env
+
+# Python & tool caches (auto-generated when running Python, pytest, or ruff)
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local SQLite database & large raw CSV downloads (we will commit only a tiny sample CSV for tests)
+data/*.db
+data/raw_*.csv
