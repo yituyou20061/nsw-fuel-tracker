@@ -17,15 +17,15 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-1: Ingest & Clean Official NSW FuelCheck CSV with `pandas` (Status: To Do)
+## TICKET-1: Ingest & Clean Official NSW FuelCheck CSV with `pandas` (Status: Done)
 **As a** data engineer,  
 **I want** a Python pipeline that reads real NSW FuelCheck CSV data and cleans dirty/invalid rows,  
 **So that** downstream SQL queries and drivers never see broken prices or malformed suburbs.
 
 **Acceptance Criteria:**
-- [ ] Real NSW FuelCheck CSV data added (plus a small committed sample CSV for automated tests).
-- [ ] `src/ingest.py` cleans missing/negative/outlier prices, standardizes suburb names/postcodes, and parses timestamps using `pandas`.
-- [ ] Unit tests in `tests/test_ingest.py` verify both valid and dirty rows pass `pytest -v`.
+- [x] Real NSW FuelCheck CSV data added (plus a small committed sample CSV for automated tests).
+- [x] `src/ingest.py` cleans missing/negative/outlier prices, standardizes suburb names/postcodes, and parses timestamps using `pandas`.
+- [x] Unit tests in `tests/test_ingest.py` verify both valid and dirty rows pass `pytest -v`.
 
 ---
 
