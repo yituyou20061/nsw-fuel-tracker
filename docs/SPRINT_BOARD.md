@@ -4,7 +4,7 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-0: Project Foundation, `.venv`, & GitHub Baseline (Status: In Progress)
+## TICKET-0: Project Foundation, `.venv`, & GitHub Baseline (Status:Done)
 **As a** consultant starting a greenfield project,  
 **I want** a clean folder structure, `.gitignore`, `requirements.txt`, active `.venv`, and GitHub repo,  
 **So that** the codebase is organized, secrets/junk files never leak to GitHub, and every teammate gets the exact same setup.
@@ -13,19 +13,19 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 - [x] Folders created (`data/`, `docs/`, `src/`, `static/`, `tests/`) and `GEMINI.md` updated.
 - [x] `docs/SPRINT_BOARD.md`, `.gitignore`, and `requirements.txt` created.
 - [x] Sprint 1–2 packages installed into `.venv` via `pip install -r requirements.txt`.
-- [ ] Local Git repo initialized (`git init`), committed cleanly, and pushed to a new GitHub repo (`nsw-fuel-tracker`).
+- [x] Local Git repo initialized (`git init`), committed cleanly, and pushed to a new GitHub repo (`nsw-fuel-tracker`).
 
 ---
 
-## TICKET-1: Ingest & Clean Official NSW FuelCheck CSV with `pandas` (Status: To Do)
+## TICKET-1: Ingest & Clean Official NSW FuelCheck CSV with `pandas` (Status: Done)
 **As a** data engineer,  
 **I want** a Python pipeline that reads real NSW FuelCheck CSV data and cleans dirty/invalid rows,  
 **So that** downstream SQL queries and drivers never see broken prices or malformed suburbs.
 
 **Acceptance Criteria:**
-- [ ] Real NSW FuelCheck CSV data added (plus a small committed sample CSV for automated tests).
-- [ ] `src/ingest.py` cleans missing/negative/outlier prices, standardizes suburb names/postcodes, and parses timestamps using `pandas`.
-- [ ] Unit tests in `tests/test_ingest.py` verify both valid and dirty rows pass `pytest -v`.
+- [x] Real NSW FuelCheck CSV data added (plus a small committed sample CSV for automated tests).
+- [x] `src/ingest.py` cleans missing/negative/outlier prices, standardizes suburb names/postcodes, and parses timestamps using `pandas`.
+- [x] Unit tests in `tests/test_ingest.py` verify both valid and dirty rows pass `pytest -v`.
 
 ---
 
