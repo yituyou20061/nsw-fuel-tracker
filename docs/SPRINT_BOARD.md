@@ -29,15 +29,15 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-2: Load into SQLite & Write SQL Analytics Queries (Status: To Do)
+## TICKET-2: Load into SQLite & Write SQL Analytics Queries (Status: Done)
 **As a** data analyst,  
 **I want** cleaned fuel prices stored in a SQLite database with reusable SQL queries,  
 **So that** we can quickly find cheapest stations, 50L tank savings vs. NSW average, and cheapest brands/days of the week.
 
 **Acceptance Criteria:**
-- [ ] `src/db.py` loads the cleaned `pandas` DataFrame into `data/fuel.db` (`SQLite`).
-- [ ] `src/queries.py` runs SQL queries for: cheapest stations by suburb/postcode & fuel type, 50L tank savings, and brand/day-of-week trends.
-- [ ] Unit tests in `tests/test_queries.py` pass `pytest -v` and `ruff check .` cleanly.
+- [x] `src/db.py` loads the cleaned `pandas` DataFrame into `data/fuel.db` (`SQLite`).
+- [x] `src/queries.py` runs SQL queries for: cheapest stations by suburb/postcode & fuel type, 50L tank savings, and brand/day-of-week trends.
+- [x] Unit tests in `tests/test_queries.py` pass `pytest -v` and `ruff check .` cleanly.
 
 ---
 
