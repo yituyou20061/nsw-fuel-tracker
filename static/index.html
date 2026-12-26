@@ -346,8 +346,7 @@
         const badgeClass = isSave ? "badge-save" : "badge-more";
         const badgeText = isSave
           ? `Save $${s.savings_50l_dollars.toFixed(2)} / 50L`
-          : `$${Math.abs(s.savings_50l_dollars).toFixed(2)} above NSW avg`;
-
+          : `+$${Math.abs(s.savings_50l_dollars).toFixed(2)} / 50L vs avg`;
         return `
           <div class="station-row ${idx === 0 ? "top-pick" : ""}">
             <div>
