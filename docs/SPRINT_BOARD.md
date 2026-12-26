@@ -41,16 +41,16 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-3: FastAPI Backend & Interactive Driver Web UI (Status: To Do)
+## TICKET-3: FastAPI Backend & Interactive Driver Web UI (Status: In Progress)
 **As an** everyday Sydney/NSW driver,  
 **I want** a clean web page where I pick my suburb/postcode and fuel type (`E10`, `U91`, `U95`, `U98`, `DL`),  
 **So that** I can immediately see the cheapest stations near me, how much I save on a 50L tank, and price trends.
 
 **Acceptance Criteria:**
-- [ ] Feature branch created (`feat/web-ui`) following Git workflow.
-- [ ] `src/main.py` serves `/health`, `/api/cheapest`, `/api/insights`, and the web UI at `/`.
-- [ ] `static/index.html` lets users filter by suburb/postcode and fuel type and renders station results + chart.
-- [ ] Automated API tests pass, Pull Request passes GitHub Actions CI, and branch is merged to `main`.
+- [x] Feature branch created (`feat/web-ui`) following Git workflow.
+- [x] `src/main.py` serves `/health`, `/api/cheapest`, `/api/insights`, and the web UI at `/`.
+- [x] `static/index.html` lets users filter by suburb/postcode and fuel type and renders station results + chart.
+- [x] Automated API tests pass, Pull Request passes GitHub Actions CI, and branch is merged to `main`.
 
 ---
 
