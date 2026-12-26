@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSW Fuel Finder</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --green-bg: #dcfce7;
+      --green-ink: #166534;
+      --red-bg: #fee2e2;
+      --red-ink: #991b1b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+      color: #fff;
+      padding: 2rem 1rem 2.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: -1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 1.25rem;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .search-form { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      padding: 0.7rem 1.4rem;
+    }
+
+    button:hover { background: var(--primary-hover); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .station-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .station-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .station-row.top-pick {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .station-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .station-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .price-block {
+      text-align: right;
+    }
+
+    .price-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-top: 0.2rem;
+    }
+
+    .badge-save { background: var(--green-bg); color: var(--green-ink); }
+    .badge-more { background: var(--red-bg); color: var(--red-ink); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .brand-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .brand-table th, .brand-table td {
+      text-align: left;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-table th { color: var(--muted); font-weight: 600; }
+    .status-msg { color: var(--muted); padding: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⛽ NSW Fuel Finder</h1>
+    <p>Compare NSW pump prices, 50L tank savings, and day-of-week trends</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="searchForm" class="search-form">
+        <div>
+          <label for="locationInput">Suburb or Postcode</label>
+          <input
+            id="locationInput"
+            type="text"
+            value="Randwick"
+            placeholder="e.g. Randwick, Parramatta, 2031"
+            required
+          />
+        </div>
+        <div>
+          <label for="fuelSelect">Fuel Type</label>
+          <select id="fuelSelect">
+            <option value="E10" selected>E10 (Ethanol 94)</option>
+            <option value="U91">U91 (Unleaded 91)</option>
+            <option value="P95">P95 / U95 (Premium 95)</option>
+            <option value="P98">P98 / U98 (Premium 98)</option>
+            <option value="DL">DL (Diesel)</option>
+            <option value="PDL">PDL (Premium Diesel)</option>
+            <option value="LPG">LPG</option>
+          </select>
+        </div>
+        <button type="submit">Find Cheapest</button>
+      </form>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">NSW Average</div>
+        <div id="nswAvg" class="stat-value">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Cheapest Local Price</div>
+        <div id="bestPrice" class="stat-value">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Best 50L Tank Savings</div>
+        <div id="bestSavings" class="stat-value">—</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="resultsTitle" style="margin-top: 0;">Cheapest Stations</h2>
+      <div id="stationList" class="station-list">
+        <p class="status-msg">Loading fuel prices...</p>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <h3 style="margin-top: 0;">Average Price by Day of Week (c/L)</h3>
+        <canvas id="dayChart" height="200"></canvas>
+      </div>
+      <div class="card">
+        <h3 style="margin-top: 0;">Cheapest Brands Across NSW</h3>
+        <table class="brand-table">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Avg Price</th>
+              <th>Updates</th>
+            </tr>
+          </thead>
+          <tbody id="brandTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let dayChartInstance = null;
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    async function loadFuelData(location, fuel) {
+      const listEl = document.getElementById("stationList");
+      listEl.innerHTML = '<p class="status-msg">Searching NSW FuelCheck database...</p>';
+
+      try {
+        const [cheapestRes, insightsRes] = await Promise.all([
+          fetch(`/api/cheapest?location=${encodeURIComponent(location)}&fuel=${encodeURIComponent(fuel)}`),
+          fetch(`/api/insights?fuel=${encodeURIComponent(fuel)}`)
+        ]);
+
+        if (!cheapestRes.ok || !insightsRes.ok) {
+          throw new Error("Could not load fuel prices. Check your suburb/postcode.");
+        }
+
+        const cheapestData = await cheapestRes.json();
+        const insightsData = await insightsRes.json();
+
+        renderStations(cheapestData);
+        renderInsights(insightsData);
+      } catch (err) {
+        listEl.innerHTML = `<p class="status-msg">${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function renderStations(data) {
+      const nswAvgEl = document.getElementById("nswAvg");
+      const bestPriceEl = document.getElementById("bestPrice");
+      const bestSavingsEl = document.getElementById("bestSavings");
+      const titleEl = document.getElementById("resultsTitle");
+      const listEl = document.getElementById("stationList");
+
+      titleEl.textContent = `Cheapest ${data.fuel_code} in ${data.location}`;
+      nswAvgEl.textContent = data.nsw_avg_price ? `${data.nsw_avg_price.toFixed(1)} c/L` : "—";
+
+      if (!data.stations || data.stations.length === 0) {
+        bestPriceEl.textContent = "—";
+        bestSavingsEl.textContent = "—";
+        listEl.innerHTML = `<p class="status-msg">No ${escapeHtml(data.fuel_code)} stations found for "${escapeHtml(data.location)}". Try another NSW suburb or 4-digit postcode!</p>`;
+        return;
+      }
+
+      const best = data.stations[0];
+      bestPriceEl.textContent = `${best.price.toFixed(1)} c/L`;
+      const bestSav = best.savings_50l_dollars;
+      bestSavingsEl.textContent = bestSav >= 0
+        ? `Save $${bestSav.toFixed(2)}`
+        : `+$${Math.abs(bestSav).toFixed(2)} vs avg`;
+
+      listEl.innerHTML = data.stations.map((s, idx) => {
+        const isSave = s.savings_50l_dollars >= 0;
+        const badgeClass = isSave ? "badge-save" : "badge-more";
+        const badgeText = isSave
+          ? `Save $${s.savings_50l_dollars.toFixed(2)} / 50L`
+          : `$${Math.abs(s.savings_50l_dollars).toFixed(2)} above NSW avg`;
+
+        return `
+          <div class="station-row ${idx === 0 ? "top-pick" : ""}">
+            <div>
+              <div class="station-name">${idx === 0 ? "🏆 " : ""}${escapeHtml(s.station_name)}</div>
+              <div class="station-meta">${escapeHtml(s.address)} • ${escapeHtml(s.brand)} • Updated ${escapeHtml(s.price_updated_at)}</div>
+            </div>
+            <div class="price-block">
+              <div class="price-big">${s.price.toFixed(1)} c/L</div>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInsights(data) {
+      // 1. Cheapest Brands table
+      const tbody = document.getElementById("brandTableBody");
+      tbody.innerHTML = (data.cheapest_brands || []).map((b) => `
+        <tr>
+          <td><strong>${escapeHtml(b.brand)}</strong></td>
+          <td>${b.avg_price.toFixed(1)} c/L</td>
+          <td>${b.price_updates.toLocaleString()}</td>
+        </tr>
+      `).join("");
+
+      // 2. Day-of-Week Bar Chart
+      if (typeof Chart === "undefined") return;
+      const trends = data.day_of_week_trends || [];
+      const labels = trends.map((d) => d.day_name.slice(0, 3));
+      const values = trends.map((d) => d.avg_price);
+      const minVal = Math.min(...values);
+
+      const ctx = document.getElementById("dayChart");
+      if (dayChartInstance) dayChartInstance.destroy();
+
+      dayChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: `${data.fuel_code} Avg (c/L)`,
+            data: values,
+            backgroundColor: values.map((v) => (v === minVal ? "#16a34a" : "#2563eb")),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: false,
+              title: { display: true, text: "Cents / Litre" }
+            }
+          }
+        }
+      });
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const loc = document.getElementById("locationInput").value.trim();
+      const fuel = document.getElementById("fuelSelect").value;
+      if (loc) loadFuelData(loc, fuel);
+    });
+
+    // Load Randwick E10 automatically on first page load
+    loadFuelData("Randwick", "E10");
+  </script>
+</body>
+</html>
