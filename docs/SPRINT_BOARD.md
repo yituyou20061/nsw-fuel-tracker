@@ -41,7 +41,7 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-3: FastAPI Backend & Interactive Driver Web UI (Status: In Progress)
+## TICKET-3: FastAPI Backend & Interactive Driver Web UI (Status: Done)
 **As an** everyday Sydney/NSW driver,  
 **I want** a clean web page where I pick my suburb/postcode and fuel type (`E10`, `U91`, `U95`, `U98`, `DL`),  
 **So that** I can immediately see the cheapest stations near me, how much I save on a 50L tank, and price trends.
@@ -54,15 +54,15 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-4: Plug in Live Service NSW FuelCheck API (Status: To Do)
+## TICKET-4: Plug in Live Service NSW FuelCheck API (Status: In Progress)
 **As a** driver looking to fill up right now,  
 **I want** the app to refresh real-time station prices from the official Service NSW FuelCheck API,  
 **So that** I see today's live pump prices instead of only historical CSV snapshots.
 
 **Acceptance Criteria:**
-- [ ] Service NSW developer API key stored safely in `.env` (ignored by Git!).
-- [ ] `src/live_api.py` fetches live FuelCheck prices with `httpx` and loads them into the exact same SQLite tables.
-- [ ] Existing SQL queries and UI work seamlessly with live data.
+- [x] Service NSW developer API key stored safely in `.env` (ignored by Git!).
+- [x] `src/live_api.py` fetches live FuelCheck prices with `httpx` and loads them into the exact same SQLite tables.
+- [x] Existing SQL queries and UI work seamlessly with live data.
 
 ---
 
