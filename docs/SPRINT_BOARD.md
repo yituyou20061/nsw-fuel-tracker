@@ -54,7 +54,7 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-4: Plug in Live Service NSW FuelCheck API (Status: In Progress)
+## TICKET-4: Plug in Live Service NSW FuelCheck API (Status: Done)
 **As a** driver looking to fill up right now,  
 **I want** the app to refresh real-time station prices from the official Service NSW FuelCheck API,  
 **So that** I see today's live pump prices instead of only historical CSV snapshots.
@@ -66,15 +66,15 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-5: Grounded Gemini AI Fill-Up Advisor & Q&A (Status: To Do)
+## TICKET-5: Grounded Gemini AI Fill-Up Advisor & Q&A (Status: In Progress)
 **As a** driver who wants quick, clear guidance,  
 **I want** an AI advisor that summarizes whether today is a good day to fill up and answers plain-English questions,  
 **So that** I don't have to interpret raw tables myself—without the AI ever hallucinating fake prices.
 
 **Acceptance Criteria:**
-- [ ] Gemini API key stored safely in `.env` (never committed to Git).
-- [ ] `src/ai_advisor.py` passes real SQL results to Gemini (`google-genai`) for a fill-up verdict and grounded Q&A (`/api/ask`).
-- [ ] Web UI displays the AI fill-up recommendation and an "Ask about NSW fuel prices" input box.
+- [x] Gemini API key stored safely in `.env` (never committed to Git).
+- [x] `src/ai_advisor.py` passes real SQL results to Gemini (`google-genai`) for a fill-up verdict and grounded Q&A (`/api/ask`).
+- [x] Web UI displays the AI fill-up recommendation and an "Ask about NSW fuel prices" input box.
 
 ---
 
