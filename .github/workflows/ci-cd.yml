@@ -1,0 +1,60 @@
+name: CI/CD to Cloud Run
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Ruff linter
+        run: ruff check .
+
+      - name: Run Pytest suite
+        run: pytest -v
+
+  deploy:
+    needs: test-and-lint
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Deploy to GCP Cloud Run (Sydney)
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+          service: nsw-fuel-tracker
+          region: australia-southeast1
+          source: "."
+          flags: "--allow-unauthenticated --max-instances=2 --memory=512Mi"
+          env_vars: |
+            NSW_FUEL_API_KEY=${{ secrets.NSW_FUEL_API_KEY }}
+            NSW_FUEL_API_SECRET=${{ secrets.NSW_FUEL_API_SECRET }}
+            GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
+
+      - name: Print Live Cloud Run URL
+        run: echo "Live app deployed at ${{ steps.deploy.outputs.url }}"

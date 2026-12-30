@@ -1,12 +1,16 @@
+import logging
+import os
 from pathlib import Path
 from typing import Any
 
+import httpx
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
 from src.ai_advisor import answer_fuel_question, get_fillup_verdict
 from src.db import DEFAULT_DB_PATH, build_db_from_csv
+from src.live_api import refresh_db_from_live_api
 from src.queries import (
     get_cheapest_brands,
     get_cheapest_stations,
@@ -14,6 +18,7 @@ from src.queries import (
     get_nsw_average_price,
 )
 
+logger = logging.getLogger(__name__)
 FUEL_ALIASES = {"U95": "P95", "U98": "P98"}
 STATIC_INDEX = Path("static/index.html")
 
@@ -39,8 +44,14 @@ def normalize_fuel_code(fuel: str) -> str:
 
 
 def ensure_db_ready(db_path: Path) -> Path:
-    """Auto-build the SQLite database if it doesn't exist yet."""
+    """Auto-build SQLite DB from live API (if configured) or CSV fallback."""
     if not db_path.exists():
+        if os.getenv("NSW_FUEL_API_KEY") and os.getenv("NSW_FUEL_API_SECRET"):
+            try:
+                refresh_db_from_live_api(db_path=db_path)
+                return db_path
+            except (httpx.HTTPError, RuntimeError, KeyError, ValueError) as exc:
+                logger.warning("Live API load failed, using CSV fallback: %s", exc)
         real_csv = Path("data/raw_fuel_history.csv")
         source = real_csv if real_csv.exists() else Path("data/sample_fuel.csv")
         build_db_from_csv(source, db_path=db_path)
