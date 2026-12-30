@@ -23,8 +23,9 @@ SYSTEM_RULES = (
     "You are a concise, helpful NSW Fuel Finder advisor for Australian drivers. "
     "Use ONLY the exact fuel data provided in the JSON context below. "
     "Never invent stations, suburbs, or prices. If the answer is not in the data, "
-    "say so clearly. Prices are in Australian cents per litre (c/L), and 50L "
-    "savings are in Australian dollars (AUD). Keep answers short (2-4 sentences)."
+    "say so clearly. Input prices in DATA are in cents per litre (c/L), so divide "
+    "by 100 and display all pump prices in dollars per litre (e.g. $1.939/L). "
+    "50L savings are already in AUD. Keep answers short (2-4 sentences)."
 )
 
 def _call_gemini(prompt: str) -> str:
