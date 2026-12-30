@@ -66,7 +66,7 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-5: Grounded Gemini AI Fill-Up Advisor & Q&A (Status: In Progress)
+## TICKET-5: Grounded Gemini AI Fill-Up Advisor & Q&A (Status: Done)
 **As a** driver who wants quick, clear guidance,  
 **I want** an AI advisor that summarizes whether today is a good day to fill up and answers plain-English questions,  
 **So that** I don't have to interpret raw tables myself—without the AI ever hallucinating fake prices.
@@ -78,12 +78,12 @@ Work through these tickets in order. Check off each box `[x]` only after verifyi
 
 ---
 
-## TICKET-6: Containerize & Auto-Deploy (CI/CD) to GCP Cloud Run (Status: To Do)
+## TICKET-6: Containerize & Auto-Deploy (CI/CD) to GCP Cloud Run (Status: Done)
 **As a** delivery engineer,  
 **I want** GitHub Actions to run linting/tests on every PR and automatically deploy to GCP Cloud Run when merged to `main`,  
 **So that** updates go live reliably without running manual `gcloud run deploy` commands.
 
 **Acceptance Criteria:**
-- [ ] `Dockerfile` and `.dockerignore` package the app for Cloud Run (port `8080`).
-- [ ] `.github/workflows/ci-cd.yml` runs `ruff` + `pytest` on PRs and auto-deploys on merge to `main`.
-- [ ] Live Cloud Run HTTPS URL serves the web UI and API (with GCP budget alert active).
+- [x] `Dockerfile` and `.dockerignore` package the app for Cloud Run (port `8080`).
+- [x] `.github/workflows/ci-cd.yml` runs `ruff` + `pytest` on PRs and auto-deploys on merge to `main`.
+- [x] Live Cloud Run HTTPS URL serves the web UI and API (with GCP budget alert active).
