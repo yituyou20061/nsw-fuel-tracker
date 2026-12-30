@@ -204,6 +204,45 @@
 
     .brand-table th { color: var(--muted); font-weight: 600; }
     .status-msg { color: var(--muted); padding: 0.5rem 0; }
+    .ai-card {
+      background: linear-gradient(135deg, #f0f9ff, #eef2ff);
+      border: 1px solid #bfdbfe;
+    }
+
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .ai-btn-small {
+      width: auto;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .ai-output {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.96rem;
+    }
+
+    .ask-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 640px) {
+      .ask-form { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -255,7 +294,28 @@
         <div id="bestSavings" class="stat-value">—</div>
       </div>
     </section>
-
+    <section class="card ai-card">
+      <div class="ai-header">
+        <h2 style="margin: 0; font-size: 1.2rem;">✨ Gemini AI Fill-Up Advisor</h2>
+        <button id="verdictBtn" type="button" class="ai-btn-small">
+          Get Fill-Up Verdict
+        </button>
+      </div>
+      <div id="aiVerdict" class="ai-output">
+        Click <strong>Get Fill-Up Verdict</strong> for an AI summary grounded in live NSW prices, or ask a question below.
+      </div>
+      <form id="askForm" class="ask-form">
+        <input
+          id="questionInput"
+          type="text"
+          placeholder="Ask about NSW fuel prices (e.g. Is today a good day to fill up?)"
+          minlength="3"
+          required
+        />
+        <button type="submit">Ask Gemini</button>
+      </form>
+      <div id="aiAnswer" class="ai-output" style="display: none; margin-top: 0.75rem; margin-bottom: 0;"></div>
+    </section>
     <section class="card">
       <h2 id="resultsTitle" style="margin-top: 0;">Cheapest Stations</h2>
       <div id="stationList" class="station-list">
@@ -412,7 +472,53 @@
       const fuel = document.getElementById("fuelSelect").value;
       if (loc) loadFuelData(loc, fuel);
     });
+    function formatSimpleMarkdown(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
 
+    async function fetchAiVerdict() {
+      const loc = document.getElementById("locationInput").value.trim() || "Randwick";
+      const fuel = document.getElementById("fuelSelect").value;
+      const box = document.getElementById("aiVerdict");
+      box.textContent = "Asking Gemini to analyze live NSW prices...";
+
+      try {
+        const res = await fetch(
+          `/api/advisor?location=${encodeURIComponent(loc)}&fuel=${encodeURIComponent(fuel)}`
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "AI advisor failed.");
+        box.innerHTML = formatSimpleMarkdown(data.verdict);
+      } catch (err) {
+        box.textContent = err.message;
+      }
+    }
+
+    document.getElementById("verdictBtn").addEventListener("click", fetchAiVerdict);
+
+    document.getElementById("askForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = document.getElementById("questionInput").value.trim();
+      const loc = document.getElementById("locationInput").value.trim() || "Randwick";
+      const fuel = document.getElementById("fuelSelect").value;
+      const answerBox = document.getElementById("aiAnswer");
+
+      answerBox.style.display = "block";
+      answerBox.textContent = "Thinking...";
+
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, location: loc, fuel })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Could not get an answer.");
+        answerBox.innerHTML = `<strong>Answer:</strong> ${formatSimpleMarkdown(data.answer)}`;
+      } catch (err) {
+        answerBox.textContent = err.message;
+      }
+    });
     // Load Randwick E10 automatically on first page load
     loadFuelData("Randwick", "E10");
   </script>
